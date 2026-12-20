@@ -12,10 +12,11 @@ services:
       - postgres-data:/var/lib/postgresql/data
 
   kafka:
-    image: apache/kafka:4.0.0
-    container_name: billing-kafka
-    ports:
-      - "9092:9092"
+    bootstrap-servers: localhost:9092
+    producer:
+      acks: all
+      properties:
+        enable.idempotence: true
 
   redis:
     image: redis:7.4
